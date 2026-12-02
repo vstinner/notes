@@ -11,6 +11,9 @@ Check the `latest FreeBSD release <https://www.freebsd.org/>`_ and compare to
 Upgrade the system::
 
     sudo pkg upgrade -y
+
+On FreeBSD 14 and older, where the base system is not managed by pkg::
+
     sudo bash -c 'PAGER=cat freebsd-update fetch'
     sudo bash -c 'PAGER=cat freebsd-update install'
 
