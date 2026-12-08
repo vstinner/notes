@@ -45,7 +45,7 @@ Results with CPU isolation
 
 CPU Frequency of the two isolated CPUs: ``min=max=2300 MHz``.
 
-With Turbo Boost (default):
+With Turbo Boost (default), 1000 values in the same process:
 
 .. image:: pyperf_set_isolated.png
 
@@ -66,7 +66,7 @@ pyperf stats::
 
     Number of outlier (out of 1.63 us..1.85 us): 64
 
-Without Turbo Boost:
+Without Turbo Boost, 1000 values in the same process:
 
 .. image:: pyperf_set_isolated_noturbo.png
 
@@ -114,7 +114,12 @@ pyperf stats::
 Results without CPU isolation
 =============================
 
-With Turbo Boost (default):
+``python -m pyperf system``::
+
+    CPU Frequency: 0-4,6-10=min=800 MHz, max=2300 MHz
+    CPU scaling governor: 0-11=performance
+
+With Turbo Boost (default), 1000 values in the same process:
 
 .. image:: pyperf_set_affinity.png
 
@@ -136,7 +141,7 @@ pyperf stats::
     Number of outlier (out of 1.66 us..1.81 us): 26
 
 
-Without Turbo Boost:
+Without Turbo Boost, 1000 values in the same process:
 
 .. image:: pyperf_set_affinity_noturbo.png
 
