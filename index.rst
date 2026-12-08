@@ -30,6 +30,7 @@ Contents:
    vim.rst
    assembly_x86.rst
    linux_kernel.rst
+   pyperf_set_tuple.rst
 
 
 See also
