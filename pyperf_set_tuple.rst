@@ -6,6 +6,12 @@ The performance of running the exact same function in the same process with the
 same parameters in a loop can evolve over time. This is a concrete example
 running the same benchmark 1,000 benchmarks in the same process.
 
+Benchmark run on an idle Fedora 45 laptop, Gnome Terminal is the only running
+application on GNOME, plugged power cable. Hands off the keyboard (and the
+mouse).
+
+Python built with ``./configure`` (``gcc -O3``), without LTO, without PGO.
+
 Benchmark script::
 
     import pyperf
@@ -83,6 +89,27 @@ pyperf stats::
 
 Without Turbo Boost, the median is 1.8x slower (1.75 us => 3.13 us).
 
+With Turbo Boost (default), run 250 processes (``-p250``) with 3 values per
+process:
+
+.. image:: pyperf_set_isolated_p250.png
+
+pyperf stats::
+
+    Minimum:         1.53 us
+    Median +- MAD:   1.70 us +- 0.03 us
+    Mean +- std dev: 1.70 us +- 0.04 us
+    Maximum:         1.77 us
+
+      0th percentile: 1.53 us (-10% of the mean) -- minimum
+      5th percentile: 1.60 us (-5% of the mean)
+     25th percentile: 1.68 us (-1% of the mean) -- Q1
+     50th percentile: 1.70 us (+0% of the mean) -- median
+     75th percentile: 1.73 us (+2% of the mean) -- Q3
+     95th percentile: 1.74 us (+3% of the mean)
+    100th percentile: 1.77 us (+4% of the mean) -- maximum
+
+    Number of outlier (out of 1.59 us..1.82 us): 27
 
 Results without CPU isolation
 =============================
