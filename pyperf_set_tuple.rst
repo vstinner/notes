@@ -12,6 +12,8 @@ mouse).
 
 Python built with ``./configure`` (``gcc -O3``), without LTO, without PGO.
 
+Fedora 45: Linux kernel 7.3.4-300.fc45.x86_64, gcc 16.2.1, glibc 2.44-2.
+
 Benchmark script::
 
     import pyperf
